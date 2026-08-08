@@ -29,4 +29,10 @@ class Person extends Model
             ->withPivot('role')
             ->withTimestamps();
     }
+
+    public function articles(): BelongsToMany
+    {
+        return $this->belongsToMany(Article::class, 'article_person')
+            ->withTimestamps();
+    }
 }
