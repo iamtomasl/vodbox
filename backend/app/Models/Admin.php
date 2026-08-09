@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Notifications\Admin\ResetPasswordNotification;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -31,5 +32,10 @@ class Admin extends Authenticatable implements HasLocalePreference
     public function preferredLocale(): string
     {
         return $this->locale;
+    }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
     }
 }
