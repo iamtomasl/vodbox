@@ -1,0 +1,28 @@
+{
+  "Auth": {
+    "login": {
+      "title": "Prihlásenie",
+      "email": "E-mail",
+      "password": "Heslo",
+      "submit": "Prihlásiť sa",
+      "forgotPassword": "Zabudnuté heslo?"
+    },
+    "forgotPassword": {
+      "title": "Obnovenie hesla",
+      "email": "E-mail",
+      "submit": "Odoslať odkaz na obnovenie",
+      "backToLogin": "Späť na prihlásenie"
+    },
+    "resetPassword": {
+      "title": "Nastaviť nové heslo",
+      "password": "Nové heslo",
+      "passwordConfirmation": "Potvrďte heslo",
+      "submit": "Nastaviť heslo",
+      "backToLogin": "Späť na prihlásenie"
+    }
+  },
+  "Dashboard": {
+    "welcome": "Vitajte, {name}",
+    "logout": "Odhlásiť sa"
+  }
+}

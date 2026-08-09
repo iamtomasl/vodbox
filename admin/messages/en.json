@@ -1,0 +1,28 @@
+{
+  "Auth": {
+    "login": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgotPassword": "Forgot your password?"
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "email": "Email",
+      "submit": "Send reset link",
+      "backToLogin": "Back to login"
+    },
+    "resetPassword": {
+      "title": "Set a new password",
+      "password": "New password",
+      "passwordConfirmation": "Confirm password",
+      "submit": "Set password",
+      "backToLogin": "Back to login"
+    }
+  },
+  "Dashboard": {
+    "welcome": "Welcome, {name}",
+    "logout": "Log out"
+  }
+}
