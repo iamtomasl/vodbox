@@ -48,6 +48,15 @@ class CreateAdminCommand extends Command
 
         $password = $this->promptForPassword();
 
+        $locale = select(
+            label: 'Locale',
+            options: array_combine(
+                config('vodbox.locales.supported'),
+                config('vodbox.locales.supported'),
+            ),
+            default: config('vodbox.locales.default'),
+        );
+
         $role = select(
             label: 'Role',
             options: $roles->all(),
@@ -57,6 +66,7 @@ class CreateAdminCommand extends Command
             'name' => $name,
             'email' => $email,
             'password' => Hash::make($password),
+            'locale' => $locale,
         ]);
 
         $admin->email_verified_at = now();
