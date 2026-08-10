@@ -5,9 +5,9 @@ import { useTranslations } from 'next-intl';
 import { loginAction } from '@/actions/auth';
 import { Button } from '@/components/kit/Button';
 import { Input } from '@/components/kit/Input';
-import { Label } from '@/components/kit/Label';
+import { Field, FieldLabel, FieldError } from '@/components/kit/Field';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/kit/Card';
 import { Alert } from '@/components/kit/Alert';
-import { FieldError } from '@/components/kit/FieldError';
 
 const initialState = { errors: {}, message: null };
 
@@ -16,32 +16,37 @@ export function LoginForm() {
     const [state, formAction, isPending] = useActionState(loginAction, initialState);
 
     return (
-        <form action={formAction} className="w-full max-w-sm space-y-4">
-            <h1 className="text-2xl font-semibold">{t('title')}</h1>
+        <Card className="w-full max-w-sm">
+            <CardHeader>
+                <CardTitle>{t('title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <form action={formAction} className="space-y-4">
+                    {state.message && !state.errors?.email && (
+                        <Alert variant="destructive">{state.message}</Alert>
+                    )}
 
-            {state.message && !state.errors?.email && (
-                <Alert variant="destructive">{state.message}</Alert>
-            )}
+                    <Field data-invalid={Boolean(state.errors?.email)}>
+                        <FieldLabel htmlFor="email">{t('email')}</FieldLabel>
+                        <Input id="email" name="email" type="email" required autoComplete="email" aria-invalid={Boolean(state.errors?.email)} />
+                        {state.errors?.email && <FieldError>{state.errors.email[0]}</FieldError>}
+                    </Field>
 
-            <div>
-                <Label htmlFor="email">{t('email')}</Label>
-                <Input id="email" name="email" type="email" required autoComplete="email" />
-                <FieldError messages={state.errors?.email} />
-            </div>
+                    <Field data-invalid={Boolean(state.errors?.password)}>
+                        <FieldLabel htmlFor="password">{t('password')}</FieldLabel>
+                        <Input id="password" name="password" type="password" required autoComplete="current-password" aria-invalid={Boolean(state.errors?.password)} />
+                        {state.errors?.password && <FieldError>{state.errors.password[0]}</FieldError>}
+                    </Field>
 
-            <div>
-                <Label htmlFor="password">{t('password')}</Label>
-                <Input id="password" name="password" type="password" required autoComplete="current-password" />
-                <FieldError messages={state.errors?.password} />
-            </div>
+                    <Button type="submit" disabled={isPending} className="w-full">
+                        {t('submit')}
+                    </Button>
 
-            <Button type="submit" disabled={isPending} className="w-full">
-                {t('submit')}
-            </Button>
-
-            <a href="/forgot-password" className="block text-center text-sm text-muted-foreground">
-                {t('forgotPassword')}
-            </a>
-        </form>
+                    <a href="/forgot-password" className="block text-center text-sm text-muted-foreground">
+                        {t('forgotPassword')}
+                    </a>
+                </form>
+            </CardContent>
+        </Card>
     );
 }

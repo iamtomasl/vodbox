@@ -5,9 +5,9 @@ import { useTranslations } from 'next-intl';
 import { resetPasswordAction } from '@/actions/auth';
 import { Button } from '@/components/kit/Button';
 import { Input } from '@/components/kit/Input';
-import { Label } from '@/components/kit/Label';
+import { Field, FieldLabel, FieldError } from '@/components/kit/Field';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/kit/Card';
 import { Alert } from '@/components/kit/Alert';
-import { FieldError } from '@/components/kit/FieldError';
 
 const initialState = { success: false, errors: {}, message: null };
 
@@ -17,40 +17,60 @@ export function ResetPasswordForm({ token, email }) {
 
     if (state.success) {
         return (
-            <div className="w-full max-w-sm space-y-4 text-center">
-                <Alert>{state.message}</Alert>
-                <a href="/login" className="text-sm text-muted-foreground">
-                    {t('backToLogin')}
-                </a>
-            </div>
+            <Card className="w-full max-w-sm">
+                <CardContent className="space-y-4 pt-6 text-center">
+                    <Alert>{state.message}</Alert>
+                    <a href="/login" className="text-sm text-muted-foreground">
+                        {t('backToLogin')}
+                    </a>
+                </CardContent>
+            </Card>
         );
     }
 
     return (
-        <form action={formAction} className="w-full max-w-sm space-y-4">
-            <h1 className="text-2xl font-semibold">{t('title')}</h1>
+        <Card className="w-full max-w-sm">
+            <CardHeader>
+                <CardTitle>{t('title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <form action={formAction} className="space-y-4">
+                    {state.message && (
+                        <Alert variant="destructive">{state.message}</Alert>
+                    )}
 
-            {state.message && (
-                <Alert variant="destructive">{state.message}</Alert>
-            )}
+                    <input type="hidden" name="token" value={token} />
+                    <input type="hidden" name="email" value={email} />
 
-            <input type="hidden" name="token" value={token} />
-            <input type="hidden" name="email" value={email} />
+                    <Field data-invalid={Boolean(state.errors?.password)}>
+                        <FieldLabel htmlFor="password">{t('password')}</FieldLabel>
+                        <Input
+                            id="password"
+                            name="password"
+                            type="password"
+                            required
+                            autoComplete="new-password"
+                            aria-invalid={Boolean(state.errors?.password)}
+                        />
+                        {state.errors?.password && <FieldError>{state.errors.password[0]}</FieldError>}
+                    </Field>
 
-            <div>
-                <Label htmlFor="password">{t('password')}</Label>
-                <Input id="password" name="password" type="password" required autoComplete="new-password" />
-                <FieldError messages={state.errors?.password} />
-            </div>
+                    <Field>
+                        <FieldLabel htmlFor="password_confirmation">{t('passwordConfirmation')}</FieldLabel>
+                        <Input
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            type="password"
+                            required
+                            autoComplete="new-password"
+                        />
+                    </Field>
 
-            <div>
-                <Label htmlFor="password_confirmation">{t('passwordConfirmation')}</Label>
-                <Input id="password_confirmation" name="password_confirmation" type="password" required autoComplete="new-password" />
-            </div>
-
-            <Button type="submit" disabled={isPending} className="w-full">
-                {t('submit')}
-            </Button>
-        </form>
+                    <Button type="submit" disabled={isPending} className="w-full">
+                        {t('submit')}
+                    </Button>
+                </form>
+            </CardContent>
+        </Card>
     );
 }
