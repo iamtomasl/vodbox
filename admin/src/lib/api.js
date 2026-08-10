@@ -1,3 +1,6 @@
+import { cookies } from 'next/headers';
+import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@/i18n/request';
+
 const BACKEND_URL = process.env.BACKEND_API_URL ?? "http://localhost:8000";
 
 export class ApiError extends Error {
@@ -8,10 +11,19 @@ export class ApiError extends Error {
     }
 }
 
+async function resolveLocale() {
+    const cookieStore = await cookies();
+    const cookieLocale = cookieStore.get('NEXT_LOCALE')?.value;
+    return SUPPORTED_LOCALES.includes(cookieLocale) ? cookieLocale : DEFAULT_LOCALE;
+}
+
 export async function apiFetch(path, { method = 'GET', body, token, cache = 'no-store' } = {}) {
+    const locale = await resolveLocale();
+
     const headers = {
         Accept: 'application/json',
         'Content-Type': 'application/json',
+        'Accept-Language': locale,
     };
 
     if (token) {
