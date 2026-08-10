@@ -9,7 +9,6 @@ export default function GuestLayout({ children }) {
                 <LocaleSwitcher />
                 <ThemeToggle />
             </div>
-            <Logo />
             {children}
         </div>
     );
