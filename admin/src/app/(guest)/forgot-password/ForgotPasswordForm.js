@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { forgotPasswordAction } from '@/actions/auth';
@@ -20,9 +21,9 @@ export function ForgotPasswordForm() {
             <Card className="w-full max-w-sm">
                 <CardContent className="space-y-4 pt-6 text-center">
                     <Alert>{state.message}</Alert>
-                    <a href="/login" className="text-sm text-muted-foreground">
+                    <Link href="/login" className="text-sm text-muted-foreground">
                         {t('backToLogin')}
-                    </a>
+                    </Link>
                 </CardContent>
             </Card>
         );
@@ -56,9 +57,9 @@ export function ForgotPasswordForm() {
                         {t('submit')}
                     </Button>
 
-                    <a href="/login" className="block text-center text-sm text-muted-foreground">
+                    <Link href="/login" className="block text-center text-sm text-muted-foreground">
                         {t('backToLogin')}
-                    </a>
+                    </Link>
                 </form>
             </CardContent>
         </Card>

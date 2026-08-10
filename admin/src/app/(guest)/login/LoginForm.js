@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { loginAction } from '@/actions/auth';
@@ -42,9 +43,9 @@ export function LoginForm() {
                         {t('submit')}
                     </Button>
 
-                    <a href="/forgot-password" className="block text-center text-sm text-muted-foreground">
+                    <Link href="/forgot-password" className="block text-center text-sm text-muted-foreground">
                         {t('forgotPassword')}
-                    </a>
+                    </Link>
                 </form>
             </CardContent>
         </Card>
