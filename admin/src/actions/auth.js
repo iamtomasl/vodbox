@@ -82,17 +82,3 @@ export async function resetPasswordAction(prevState, formData) {
         return { success: false, errors: {}, message: 'Something went wrong. Please try again.' };
     }
 }
-
-export async function getCurrentAdmin() {
-    const token = await getAdminToken();
-
-    if (!token) {
-        return null;
-    }
-
-    try {
-        return await apiFetch('/api/admin/me', { token });
-    } catch (error) {
-        return null;
-    }
-}

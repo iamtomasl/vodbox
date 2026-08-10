@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 const PUBLIC_PATHS = ['/login', '/forgot-password', '/reset-password'];
 
-export function middleware(request) {
+export function proxy(request) {
     const { pathname } = request.nextUrl;
     const hasToken = request.cookies.has('admin_token');
     const isPublicPath = PUBLIC_PATHS.some((path) => pathname.startsWith(path));
@@ -15,7 +15,13 @@ export function middleware(request) {
         return NextResponse.redirect(new URL('/dashboard', request.url));
     }
 
-    return NextResponse.next();
+    const response = NextResponse.next();
+
+    if (isPublicPath) {
+        response.headers.set('Cache-Control', 'no-store');
+    }
+
+    return response;
 }
 
 export const config = {
