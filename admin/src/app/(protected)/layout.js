@@ -1,4 +1,5 @@
 import { getAdmin } from '@/lib/dal';
+import { Logo } from '@/components/Logo';
 
 export default async function ProtectedLayout({ children }) {
     const admin = await getAdmin();
@@ -6,7 +7,7 @@ export default async function ProtectedLayout({ children }) {
     return (
         <div className="flex min-h-screen">
             <aside className="w-56 border-r p-4">
-                <p className="font-semibold">vodbox admin</p>
+                <Logo iconClassName="h-7 w-7" textClassName="text-base" />
                 {admin && <p className="text-sm text-muted-foreground">{admin.name}</p>}
             </aside>
             <main className="flex-1 p-6">{children}</main>
