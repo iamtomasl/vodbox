@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { apiFetch, ApiError } from '@/lib/api';
 import { setAdminSession, clearAdminSession, getAdminToken } from '@/lib/session';
 
@@ -20,7 +21,8 @@ export async function loginAction(prevState, formData) {
             return { errors: error.errors, message: error.message };
         }
 
-        return { errors: {}, message: 'Something went wrong. Please try again.' };
+        const t = await getTranslations('Common');
+        return { errors: {}, message: t('genericError') };
     }
 
     redirect('/dashboard');
@@ -55,7 +57,8 @@ export async function forgotPasswordAction(prevState, formData) {
             return { success: false, errors: error.errors, message: error.message };
         }
 
-        return { success: false, errors: {}, message: 'Something went wrong. Please try again.' };
+        const t = await getTranslations('Common');
+        return { success: false, errors: {}, message: t('genericError') };
     }
 }
 
@@ -79,6 +82,7 @@ export async function resetPasswordAction(prevState, formData) {
             return { success: false, errors: error.errors, message: error.message };
         }
 
-        return { success: false, errors: {}, message: 'Something went wrong. Please try again.' };
+        const t = await getTranslations('Common');
+        return { success: false, errors: {}, message: t('genericError') };
     }
 }

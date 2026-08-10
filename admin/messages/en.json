@@ -1,4 +1,7 @@
 {
+  "Common": {
+    "genericError": "Something went wrong. Please try again."
+  },
   "Theme": {
     "light": "Light",
     "dark": "Dark",

@@ -1,4 +1,7 @@
 {
+  "Common": {
+    "genericError": "Něco se pokazilo. Zkuste to prosím znovu."
+  },
   "Theme": {
     "light": "Světlý",
     "dark": "Tmavý",
