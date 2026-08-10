@@ -1,4 +1,10 @@
 {
+  "Theme": {
+    "light": "Svetlý",
+    "dark": "Tmavý",
+    "system": "Systémový",
+    "toggle": "Prepnúť motív"
+  },
   "Auth": {
     "login": {
       "title": "Prihlásenie",
