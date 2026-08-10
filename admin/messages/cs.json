@@ -30,6 +30,12 @@
       "backToLogin": "Zpět na přihlášení"
     }
   },
+  "Nav": {
+    "dashboard": "Přehled",
+    "language": "Jazyk",
+    "theme": "Motiv",
+    "logout": "Odhlásit se"
+  },
   "Dashboard": {
     "welcome": "Vítejte, {name}",
     "logout": "Odhlásit se"

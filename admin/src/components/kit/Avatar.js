@@ -1,0 +1,1 @@
+export { Avatar, AvatarFallback } from '@/components/ui/avatar';

@@ -30,6 +30,12 @@
       "backToLogin": "Back to login"
     }
   },
+  "Nav": {
+    "dashboard": "Dashboard",
+    "language": "Language",
+    "theme": "Theme",
+    "logout": "Log out"
+  },
   "Dashboard": {
     "welcome": "Welcome, {name}",
     "logout": "Log out"

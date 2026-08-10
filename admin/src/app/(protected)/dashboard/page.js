@@ -9,12 +9,7 @@ export default async function DashboardPage() {
 
     return (
         <div className="space-y-4">
-            <p>{t('welcome', { name: admin.name })}</p>
-            <form action={logoutAction}>
-                <Button type="submit" variant="outline">
-                    {t('logout')}
-                </Button>
-            </form>
+            Dashboard
         </div>
     );
 }
