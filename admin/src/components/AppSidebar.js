@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { LayoutDashboard } from 'lucide-react';
+import { LayoutDashboard, Folder } from 'lucide-react';
 import { LogoMark } from '@/components/Logo';
 import { UserMenu } from '@/components/UserMenu';
 import {
@@ -40,6 +40,18 @@ export async function AppSidebar({ admin }) {
                                         <Link href="/dashboard">
                                             <LayoutDashboard />
                                             <span>{t('dashboard')}</span>
+                                        </Link>
+                                    }
+                                />
+                            </SidebarMenuItem>
+
+                            <SidebarMenuItem>
+                                <SidebarMenuButton
+                                    tooltip={t('categories')}
+                                    render={
+                                        <Link href="/categories">
+                                            <Folder />
+                                            <span>{t('categories')}</span>
                                         </Link>
                                     }
                                 />
