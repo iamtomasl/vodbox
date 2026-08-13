@@ -32,6 +32,7 @@
   },
   "Nav": {
     "dashboard": "Dashboard",
+    "categories": "Categories",
     "language": "Language",
     "theme": "Theme",
     "logout": "Log out"
@@ -52,5 +53,15 @@
   "Dashboard": {
     "welcome": "Welcome, {name}",
     "logout": "Log out"
+  },
+  "Categories": {
+    "title": "Categories",
+    "searchPlaceholder": "Search categories...",
+    "columns": {
+      "name": "Name",
+      "shows": "Shows",
+      "episodes": "Episodes",
+      "articles": "Articles"
+    }
   }
 }

@@ -32,6 +32,7 @@
   },
   "Nav": {
     "dashboard": "Prehľad",
+    "categories": "Kategórie",
     "language": "Jazyk",
     "theme": "Motív",
     "logout": "Odhlásiť sa"
@@ -52,5 +53,15 @@
   "Dashboard": {
     "welcome": "Vitajte, {name}",
     "logout": "Odhlásiť sa"
+  },
+  "Categories": {
+    "title": "Kategórie",
+    "searchPlaceholder": "Hľadať kategórie...",
+    "columns": {
+      "name": "Názov",
+      "shows": "Seriály",
+      "episodes": "Epizódy",
+      "articles": "Články"
+    }
   }
 }
