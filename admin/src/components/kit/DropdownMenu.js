@@ -11,4 +11,5 @@ export {
     DropdownMenuSubContent,
     DropdownMenuRadioGroup,
     DropdownMenuRadioItem,
+    DropdownMenuCheckboxItem,
 } from '@/components/ui/dropdown-menu';

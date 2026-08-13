@@ -36,6 +36,19 @@
     "theme": "Motiv",
     "logout": "Odhlásit se"
   },
+  "DataTable": {
+    "search": "Hledat...",
+    "selected": "Vybráno: {count}",
+    "rowsPerPage": "Řádků na stránku",
+    "pageOf": "Strana {page} z {total}",
+    "view": "Zobrazení",
+    "toggleColumns": "Přepnout sloupce",
+    "emptyTitle": "Žádná data",
+    "emptyDescription": "Nenašli jsme žádné záznamy.",
+    "asc": "Vzestupně",
+    "desc": "Sestupně",
+    "hide": "Skrýt"
+  },
   "Dashboard": {
     "welcome": "Vítejte, {name}",
     "logout": "Odhlásit se"
