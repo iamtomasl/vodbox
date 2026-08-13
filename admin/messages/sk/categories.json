@@ -1,0 +1,7 @@
+{
+  "Categories": {
+    "title": "Kategórie",
+    "searchPlaceholder": "Hľadať kategórie...",
+    "columns": { "name": "Názov", "shows": "Seriály", "episodes": "Epizódy", "articles": "Články" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "Nav": {
+    "dashboard": "Dashboard",
+    "categories": "Categories",
+    "language": "Language",
+    "theme": "Theme",
+    "logout": "Log out"
+  }
+}

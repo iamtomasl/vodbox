@@ -1,0 +1,12 @@
+{
+  "DataTable": {
+    "search": "Hľadať...",
+    "selected": "Vybraté: {count}",
+    "rowsPerPage": "Riadkov na stránku",
+    "pageOf": "Strana {page} z {total}",
+    "view": "Zobrazenie",
+    "toggleColumns": "Prepnúť stĺpce",
+    "emptyTitle": "Žiadne dáta",
+    "emptyDescription": "Nenašli sme žiadne záznamy."
+  }
+}

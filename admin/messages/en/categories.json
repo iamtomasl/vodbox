@@ -1,0 +1,7 @@
+{
+  "Categories": {
+    "title": "Categories",
+    "searchPlaceholder": "Search categories...",
+    "columns": { "name": "Name", "shows": "Shows", "episodes": "Episodes", "articles": "Articles" }
+  }
+}

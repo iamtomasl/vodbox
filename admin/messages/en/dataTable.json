@@ -1,0 +1,12 @@
+{
+  "DataTable": {
+    "search": "Search...",
+    "selected": "{count} selected",
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {page} of {total}",
+    "view": "View",
+    "toggleColumns": "Toggle columns",
+    "emptyTitle": "No data",
+    "emptyDescription": "We couldn't find any records."
+  }
+}

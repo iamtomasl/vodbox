@@ -1,0 +1,9 @@
+{
+  "Nav": {
+    "dashboard": "Prehľad",
+    "categories": "Kategórie",
+    "language": "Jazyk",
+    "theme": "Motív",
+    "logout": "Odhlásiť sa"
+  }
+}
