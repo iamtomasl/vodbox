@@ -12,5 +12,6 @@ Route::prefix('admin')->group(function () {
     Route::middleware('auth:admin')->group(function () {
         Route::post('/logout', [Admin\Auth\AuthenticatedSessionController::class, 'destroy']);
         Route::get('/me', [Admin\ProfileController::class, 'show']);
+        Route::get('/categories', [Admin\CategoryController::class, 'index']);
     });
 });
