@@ -14,16 +14,16 @@ class RolePermissionSeeder extends Seeder
      */
     public function run(): void
     {
-        $permissions = [];
+        $categoryPermissions = ['categories.create', 'categories.edit', 'categories.delete'];
 
-        foreach ($permissions as $permission) {
+        foreach ($categoryPermissions as $permission) {
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'admin']);
         }
 
         Role::firstOrCreate(['name' => 'superadmin', 'guard_name' => 'admin']);
 
         $editorInChief = Role::firstOrCreate(['name' => 'editor-in-chief', 'guard_name' => 'admin']);
-        $editorInChief->syncPermissions($permissions);
+        $editorInChief->syncPermissions($categoryPermissions);
 
         $editor = Role::firstOrCreate(['name' => 'editor', 'guard_name' => 'admin']);
         $editor->syncPermissions([]);
