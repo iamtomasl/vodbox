@@ -12,6 +12,12 @@ Route::prefix('admin')->group(function () {
     Route::middleware('auth:admin')->group(function () {
         Route::post('/logout', [Admin\Auth\AuthenticatedSessionController::class, 'destroy']);
         Route::get('/me', [Admin\ProfileController::class, 'show']);
-        Route::get('/categories', [Admin\CategoryController::class, 'index']);
+
+        Route::prefix('categories')->group(function () {
+            Route::get('/', [Admin\CategoryController::class, 'index']);
+            Route::post('/', [Admin\CategoryController::class, 'store']);
+            Route::put('/{category}', [Admin\CategoryController::class, 'update']);
+            Route::delete('/{category}', [Admin\CategoryController::class, 'destroy']);
+        });
     });
 });
